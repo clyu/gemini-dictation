@@ -2,7 +2,7 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
 
 use crate::gemini::MAX_RECORDING_SECS;
 
-pub const DEFAULT_MODEL: &str = "gemini-3.5-transcribe-live";
+pub const DEFAULT_MODEL: &str = "gemini-transcribe-live-1";
 
 /// Push-to-talk dictation for Wayland, transcribed by the Gemini Live API.
 ///

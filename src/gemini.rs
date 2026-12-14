@@ -2,7 +2,7 @@
 //!
 //! Automatic activity detection is disabled: the recording is framed by `activityStart` and
 //! `activityEnd`, and the transcript comes from the input audio transcription of a transcription
-//! model such as `gemini-3.5-transcribe-live`.
+//! model such as `gemini-transcribe-live-1`.
 //!
 //! That model does not complete the turn. Instead, once it has sent the transcript, it acknowledges
 //! `activityEnd` with a `voiceActivity` message of the type `ACTIVITY_END`. That message is not
@@ -383,7 +383,7 @@ mod tests {
     fn config() -> SessionConfig {
         SessionConfig {
             api_key: "key".into(),
-            model: "gemini-3.5-transcribe-live".into(),
+            model: "gemini-transcribe-live-1".into(),
             languages: vec!["zh-TW".into()],
             vocabulary: vec![],
             mode: "SMART",
@@ -401,7 +401,7 @@ mod tests {
             setup,
             json!({
                 "setup": {
-                    "model": "models/gemini-3.5-transcribe-live",
+                    "model": "models/gemini-transcribe-live-1",
                     "generationConfig": { "responseModalities": ["TEXT"] },
                     "realtimeInputConfig": { "automaticActivityDetection": { "disabled": true } },
                     "inputAudioTranscription": { "languageCodes": ["zh-TW"], "mode": "SMART" }
